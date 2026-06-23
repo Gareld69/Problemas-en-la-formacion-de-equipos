@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Infografía - Gerald Andre Torpoco Quiroz</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --accent: #059669; /* Verde esmeralda premium */
+            --accent-light: #34d399;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --card-dark: #1e293b;
+            --card-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor del Autor y Encabezado Fijo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .author-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-light);
+            font-weight: bold;
+        }
+
+        .project-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Estructura de Secciones (Fases) */
+        section {
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .phase-badge {
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .lead-text {
+            font-size: 1.25rem;
+            text-align: center;
+            max-width: 750px;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+        }
+
+        /* Grillas y Tarjetas */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-dark);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Variación de Sección Luminosa (Deseo y Acción) */
+        .light-section {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            max-width: 100%;
+            width: 100%;
+        }
+        .light-section .phase-badge {
+            background: rgba(0,0,0,0.05);
+            color: var(--text-dark);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .light-section .lead-text {
+            color: #64748b;
+        }
+        .light-section .card {
+            background: var(--card-light);
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 3rem;
+            border-radius: 24px;
+            width: 100%;
+            text-align: center;
+            margin-top: 2rem;
+            border-left: 8px solid var(--accent);
+        }
+
+        .highlight-box h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Estilos de la Línea de Tiempo (Roadmap) */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            margin-top: 2rem;
+        }
+        .timeline-item {
+            flex: 1;
+            padding: 0 1.5rem;
+            position: relative;
+            text-align: left;
+        }
+        .timeline-step {
+            font-weight: 900;
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Botón de Acción */
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 2rem;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+        .cta-btn:hover {
+            background: #047857;
+        }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 1.8rem; }
+            .timeline { flex-direction: column; gap: 2rem; }
+            section { padding-top: 6rem; }
+            header { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="project-title">Conectar equipos, superar barreras y potenciar el logro</div>
+        <div class="author-tag">Gerald Andre Torpoco Quiroz</div>
+    </header>
+
+    <!-- FASE 1: HOOK -->
+    <section id="hook">
+        <div class="phase-badge">1. Hook (Anzuelo)</div>
+        <h2>¿El peor enemigo de la universidad? Un equipo asignado al azar</h2>
+        <p class="lead-text">
+            La desconfianza, la participación desigual y el aislamiento destruyen el rendimiento académico diario, obligando a los mejores estudiantes a cargar con todo el trabajo solo por falta de estructura.
+        </p>
+    </section>
+
+    <!-- FASE 2: INTEREST -->
+    <section id="interest">
+        <div class="phase-badge">2. Interés</div>
+        <h2>Un mercado masivo atrapado en herramientas equivocadas</h2>
+        <p class="lead-text">
+            Microsoft Teams es solo un canal de chat; no resuelve los conflictos de habilidades ni la falta de compromiso real.
+        </p>
+        <div class="grid-3">
+            <div class="card">
+                <div class="metric">30M</div>
+                <h3>TAM</h3>
+                <p>Estudiantes universitarios globales necesitando colaboración real.</p>
+            </div>
+            <div class="card">
+                <div class="metric">5M</div>
+                <h3>SAM</h3>
+                <p>Estudiantes en ecosistemas digitales activos.</p>
+            </div>
+            <div class="card">
+                <div class="metric">500K</div>
+                <h3>SOM</h3>
+                <p>Nuestro mercado inicial objetivo capturable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 3: DESIRE (Cambio a claro para denotar solución) -->
+    <section id="desire" class="light-section">
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="phase-badge">3. Deseo</div>
+            <h2>Plataformas que transparentan tareas y coeditan en tiempo real</h2>
+            <p class="lead-text">
+                Automatizamos la confianza. Mediante una simulación de emparejamiento inteligente, el sistema autogenera el equipo ideal analizando compatibilidad multidimensional.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Compatibilidad de Habilidades</h3>
+                    <p>Equipos equilibrados basados en perfiles académicos reales.</p>
+                </div>
+                <div class="card">
+                    <h3>Cero Conflictos de Horario</h3>
+                    <p>Sincronización algorítmica de disponibilidad real y niveles de compromiso.</p>
+                </div>
+                <div class="card">
+                    <h3>Reputación Transparente</h3>
+                    <p>Evaluación de desempeño histórica interna para asegurar la rendición de cuentas.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h3>Nuestro Foso (Moat): Efecto de Red Basado en Reputación</h3>
+                <p>A medida que más estudiantes usan la plataforma, los datos de compatibilidad y reputación se vuelven más robustos, incrementando exponencialmente el valor del emparejamiento y bloqueando competidores tradicionales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 4: ACTION -->
+    <section id="action" class="light-section" style="border-top: 1px solid rgba(0,0,0,0.05);">
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="phase-badge">4. Acción</div>
+            <h2>Hoja de Ruta Estratégica 2026</h2>
+            <p class="lead-text">Un plan sólido respaldado por una arquitectura tecnológica ágil y escalable.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-step">Q1</div>
+                    <h3>MVP & Perfiles</h3>
+                    <p>Lanzamiento de perfiles básicos de estudiantes y estructura de emparejamiento inicial.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Q2</div>
+                    <h3>El Algoritmo</h3>
+                    <p>Despliegue del motor de compatibilidad multidimensional y el sistema de reputación.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Q3</div>
+                    <h3>Expansión Piloto</h3>
+                    <p>Despliegue en universidades seleccionadas y refinamiento basado en métricas de uso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 5: CLOSE -->
+    <section id="close">
+        <div class="phase-badge">5. Cierre</div>
+        <h2>Cambiemos la forma en la que el talento universitario se conecta</h2>
+        <p class="lead-text">
+            Erradiquemos la ineficiencia, protejamos el rendimiento y transformemos el trabajo colaborativo hoy.
+        </p>
+        <a href="mailto:invest@latruferia.com?subject=Interes%20en%20Plataforma%20Universitaria" class="cta-btn">Invertir en el Proyecto</a>
+    </section>
+
+</body>
+</html>
